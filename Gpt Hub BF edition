@@ -1,0 +1,582 @@
+
+--==================================================
+-- GPT HUB BF EDITION V1
+-- FRUIT DRAGON | MOBILE
+--==================================================
+
+local Players = game:GetService("Players")
+local UIS = game:GetService("UserInputService")
+local RS = game:GetService("ReplicatedStorage")
+local Run = game:GetService("RunService")
+local Tween = game:GetService("TweenService")
+
+local player = Players.LocalPlayer
+local event = RS:WaitForChild("FarmEvent")
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "GPTHubBFV1"
+gui.ResetOnSpawn = false
+gui.DisplayOrder = 100
+gui.Parent = player:WaitForChild("PlayerGui")
+
+local C = {
+    bg = Color3.fromRGB(19,19,20),
+    panel = Color3.fromRGB(32,31,29),
+    orange = Color3.fromRGB(255,132,35),
+    green = Color3.fromRGB(91,190,83),
+    white = Color3.fromRGB(245,245,245),
+    muted = Color3.fromRGB(170,170,170)
+}
+
+local function make(class,parent,props)
+    local obj = Instance.new(class)
+    for k,v in pairs(props) do obj[k]=v end
+    obj.Parent=parent
+    return obj
+end
+
+local function round(obj,r)
+    make("UICorner",obj,{
+        CornerRadius=UDim.new(0,r)
+    })
+end
+
+-- FRUIT OPENER
+
+local opener = make("TextButton",gui,{
+    Size=UDim2.fromOffset(62,62),
+    Position=UDim2.new(0,18,0.45,0),
+    BackgroundColor3=C.bg,
+    Text="🍉",
+    TextSize=35,
+    AutoButtonColor=true
+})
+round(opener,18)
+
+make("UIStroke",opener,{
+    Color=C.orange,
+    Thickness=2
+})
+
+-- MAIN MENU
+
+local menu = make("Frame",gui,{
+    Size=UDim2.fromOffset(570,340),
+    Position=UDim2.new(0.5,-285,0.5,-170),
+    BackgroundColor3=C.bg,
+    Visible=false,
+    ClipsDescendants=true
+})
+round(menu,19)
+
+make("UIStroke",menu,{
+    Color=C.orange,
+    Thickness=2
+})
+
+-- HEADER
+
+local header = make("Frame",menu,{
+    Size=UDim2.new(1,0,0,58),
+    BackgroundColor3=C.panel
+})
+round(header,17)
+
+make("TextLabel",header,{
+    Position=UDim2.fromOffset(16,4),
+    Size=UDim2.new(1,-80,0,29),
+    BackgroundTransparency=1,
+    Text="GPT HUB BF EDITION V1",
+    TextColor3=C.orange,
+    TextSize=20,
+    Font=Enum.Font.GothamBlack,
+    TextXAlignment=Enum.TextXAlignment.Left
+})
+
+make("TextLabel",header,{
+    Position=UDim2.fromOffset(17,32),
+    Size=UDim2.new(1,-80,0,18),
+    BackgroundTransparency=1,
+    Text="🍈 FRUIT DRAGON • MOBILE HUB",
+    TextColor3=C.green,
+    TextSize=10,
+    Font=Enum.Font.GothamBold,
+    TextXAlignment=Enum.TextXAlignment.Left
+})
+
+local close = make("TextButton",header,{
+    Size=UDim2.fromOffset(40,40),
+    Position=UDim2.new(1,-48,0,9),
+    BackgroundColor3=C.orange,
+    Text="×",
+    TextColor3=C.white,
+    TextSize=27,
+    Font=Enum.Font.GothamBold
+})
+round(close,12)
+
+-- DRAGON DECORATION
+
+local dragon = make("TextLabel",menu,{
+    Size=UDim2.fromOffset(55,45),
+    Position=UDim2.new(1,-65,1,-50),
+    BackgroundTransparency=1,
+    Text="🐉",
+    TextSize=32
+})
+
+local flames = make("TextLabel",menu,{
+    Size=UDim2.fromOffset(65,30),
+    Position=UDim2.new(1,-130,1,-35),
+    BackgroundTransparency=1,
+    Text="🔥🔥",
+    TextSize=19
+})
+
+task.spawn(function()
+    while gui.Parent do
+        Tween:Create(dragon,TweenInfo.new(1.2),{
+            Position=UDim2.new(1,-65,1,-75)
+        }):Play()
+        task.wait(1.2)
+        Tween:Create(dragon,TweenInfo.new(1.2),{
+            Position=UDim2.new(1,-65,1,-50)
+        }):Play()
+        task.wait(1.2)
+    end
+end)
+
+-- FLOATING FRUITS
+
+task.spawn(function()
+    local emojis={"🍈","🍉","🔥","✨","🐉"}
+    while gui.Parent do
+        local item=make("TextLabel",menu,{
+            Size=UDim2.fromOffset(25,25),
+            Position=UDim2.new(math.random(5,90)/100,0,1,0),
+            BackgroundTransparency=1,
+            Text=emojis[math.random(1,#emojis)],
+            TextSize=17
+        })
+
+        local tw=Tween:Create(item,TweenInfo.new(3.5),{
+            Position=UDim2.new(item.Position.X.Scale,0,-0.1,0),
+            TextTransparency=1
+        })
+        tw:Play()
+        tw.Completed:Connect(function()
+            item:Destroy()
+        end)
+        task.wait(0.5)
+    end
+end)
+
+-- SIDEBAR
+
+local sidebar=make("Frame",menu,{
+    Position=UDim2.fromOffset(10,68),
+    Size=UDim2.new(0,125,1,-78),
+    BackgroundColor3=C.panel
+})
+round(sidebar,13)
+
+local sideLayout=make("UIListLayout",sidebar,{
+    Padding=UDim.new(0,6),
+    HorizontalAlignment=Enum.HorizontalAlignment.Center,
+    SortOrder=Enum.SortOrder.LayoutOrder
+})
+
+-- CONTENT
+
+local content=make("ScrollingFrame",menu,{
+    Position=UDim2.fromOffset(145,68),
+    Size=UDim2.new(1,-155,1,-78),
+    BackgroundColor3=C.panel,
+    BorderSizePixel=0,
+    ScrollBarThickness=3,
+    CanvasSize=UDim2.new(0,0,0,0),
+    AutomaticCanvasSize=Enum.AutomaticSize.Y
+})
+round(content,13)
+
+make("UIListLayout",content,{
+    Padding=UDim.new(0,8),
+    SortOrder=Enum.SortOrder.LayoutOrder
+})
+
+make("UIPadding",content,{
+    PaddingTop=UDim.new(0,10),
+    PaddingLeft=UDim.new(0,10),
+    PaddingRight=UDim.new(0,10),
+    PaddingBottom=UDim.new(0,10)
+})
+
+-- STATE
+
+local farming=false
+local fruitFarm=false
+local speed=16
+local jump=50
+local fov=70
+local progress=0
+local currentPage="Home"
+local alive=true
+
+local function clear()
+    for _,v in ipairs(content:GetChildren()) do
+        if not v:IsA("UIListLayout")
+        and not v:IsA("UIPadding") then
+            v:Destroy()
+        end
+    end
+end
+
+local function label(txt)
+    return make("TextLabel",content,{
+        Size=UDim2.new(1,-5,0,29),
+        BackgroundTransparency=1,
+        Text=txt,
+        TextColor3=C.white,
+        TextSize=13,
+        Font=Enum.Font.GothamBold,
+        TextXAlignment=Enum.TextXAlignment.Left
+    })
+end
+
+local function button(txt,callback)
+    local b=make("TextButton",content,{
+        Size=UDim2.new(1,-5,0,39),
+        BackgroundColor3=C.bg,
+        Text=txt,
+        TextColor3=C.white,
+        TextSize=13,
+        Font=Enum.Font.GothamBold
+    })
+    round(b,9)
+
+    make("UIStroke",b,{
+        Color=C.orange,
+        Transparency=0.45,
+        Thickness=1
+    })
+
+    b.MouseButton1Click:Connect(callback)
+    return b
+end
+
+local function slider(name,min,max,value,callback)
+    local row=make("Frame",content,{
+        Size=UDim2.new(1,-5,0,48),
+        BackgroundColor3=C.bg
+    })
+    round(row,9)
+
+    local txt=make("TextLabel",row,{
+        Size=UDim2.new(1,-100,1,0),
+        Position=UDim2.fromOffset(10,0),
+        BackgroundTransparency=1,
+        Text=name..": "..value,
+        TextColor3=C.white,
+        TextSize=13,
+        Font=Enum.Font.GothamBold,
+        TextXAlignment=Enum.TextXAlignment.Left
+    })
+
+    local minus=make("TextButton",row,{
+        Size=UDim2.fromOffset(32,30),
+        Position=UDim2.new(1,-78,0.5,-15),
+        BackgroundColor3=C.orange,
+        Text="-",
+        TextColor3=C.white,
+        TextSize=19
+    })
+    round(minus,8)
+
+    local plus=make("TextButton",row,{
+        Size=UDim2.fromOffset(32,30),
+        Position=UDim2.new(1,-40,0.5,-15),
+        BackgroundColor3=C.green,
+        Text="+",
+        TextColor3=C.white,
+        TextSize=19
+    })
+    round(plus,8)
+
+    local function change(n)
+        value=math.clamp(value+n,min,max)
+        txt.Text=name..": "..value
+        callback(value)
+    end
+
+    minus.MouseButton1Click:Connect(function()
+        change(-1)
+    end)
+    plus.MouseButton1Click:Connect(function()
+        change(1)
+    end)
+end
+
+local function nearest(folderName,range)
+    local folder=workspace:FindFirstChild(folderName)
+    local char=player.Character
+    local root=char and char:FindFirstChild("HumanoidRootPart")
+    if not folder or not root then return nil end
+
+    local best=nil
+    local distance=range
+
+    for _,obj in ipairs(folder:GetChildren()) do
+        local part=obj:IsA("BasePart") and obj
+            or obj:FindFirstChildWhichIsA("BasePart",true)
+        local hum=obj:FindFirstChildOfClass("Humanoid")
+
+        if part and (not hum or hum.Health>0) then
+            local d=(root.Position-part.Position).Magnitude
+            if d<distance then
+                best=obj
+                distance=d
+            end
+        end
+    end
+    return best
+end
+
+local function showPage(page)
+    currentPage=page
+    clear()
+
+    if page=="Home" then
+        label("🐉 WELCOME TO FRUIT DRAGON")
+        label("Your adventure starts here!")
+        button("AUTO FARM  |  "..(farming and "ON" or "OFF"),function()
+            farming=not farming
+            showPage("Home")
+        end)
+        button("AUTO FRUIT  |  "..(fruitFarm and "ON" or "OFF"),function()
+            fruitFarm=not fruitFarm
+            showPage("Home")
+        end)
+        label("Defeat NPCs and collect fruits.")
+
+    elseif page=="Player" then
+        label("PLAYER SETTINGS")
+        slider("WalkSpeed",16,60,speed,function(v)
+            speed=v
+            local h=player.Character and player.Character:FindFirstChildOfClass("Humanoid")
+            if h then h.WalkSpeed=v end
+        end)
+        slider("JumpPower",50,120,jump,function(v)
+            jump=v
+            local h=player.Character and player.Character:FindFirstChildOfClass("Humanoid")
+            if h then
+                h.UseJumpPower=true
+                h.JumpPower=v
+            end
+        end)
+
+    elseif page=="Visuals" then
+        label("CAMERA SETTINGS")
+        slider("FOV",50,110,fov,function(v)
+            fov=v
+            workspace.CurrentCamera.FieldOfView=v
+        end)
+
+    elseif page=="Teleport" then
+        label("WORLD TELEPORT")
+        button("Teleport to spawn",function()
+            local spawn=workspace:FindFirstChildWhichIsA("SpawnLocation",true)
+            local root=player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+            if spawn and root then
+                root.CFrame=spawn.CFrame+Vector3.new(0,4,0)
+            end
+        end)
+        button("Teleport to nearest NPC",function()
+            local npc=nearest("NPCs",500)
+            local root=player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+            local part=npc and npc:FindFirstChild("HumanoidRootPart")
+            if root and part then
+                root.CFrame=part.CFrame*CFrame.new(0,0,5)
+            end
+        end)
+
+    elseif page=="Fruits" then
+        label("🍈 FRUIT INVENTORY")
+        local folder=player:FindFirstChild("Fruits")
+        if folder then
+            for _,fruit in ipairs(folder:GetChildren()) do
+                label("🍏 "..fruit.Name)
+            end
+        end
+        button("Collect nearest fruit",function()
+            local fruit=nearest("Fruits",25)
+            if fruit then
+                event:FireServer("CollectFruit",fruit)
+            end
+        end)
+
+    elseif page=="Quests" then
+        label("⚔️ DRAGON QUEST")
+        label("Defeat 5 NPCs for 100 coins.")
+        label("Progress: "..progress.."/5")
+        button("Refresh progress",function()
+            event:FireServer("GetQuestProgress")
+        end)
+        button("Claim reward",function()
+            event:FireServer("ClaimQuest")
+        end)
+
+    elseif page=="Stats" then
+        label("PLAYER STATISTICS")
+        local stats=player:FindFirstChild("leaderstats")
+        if stats then
+            for _,v in ipairs(stats:GetChildren()) do
+                label(v.Name..": "..v.Value)
+            end
+        end
+        button("Refresh",function()
+            showPage("Stats")
+        end)
+
+    elseif page=="Settings" then
+        label("HUB SETTINGS")
+        button("Reset movement",function()
+            speed=16
+            jump=50
+            local h=player.Character and player.Character:FindFirstChildOfClass("Humanoid")
+            if h then
+                h.WalkSpeed=16
+                h.UseJumpPower=true
+                h.JumpPower=50
+            end
+            showPage("Settings")
+        end)
+        button("Reset camera",function()
+            fov=70
+            workspace.CurrentCamera.FieldOfView=70
+            showPage("Settings")
+        end)
+
+    elseif page=="About" then
+        label("made by ai dont hate pls!")
+        label("Dev: SamsungDev1")
+        label("Maker: ChatGpt")
+        label("GPT HUB BF EDITION V1")
+        label("🐉 FRUIT DRAGON")
+    end
+end
+
+local pages={
+    "Home","Player","Visuals","Teleport",
+    "Fruits","Quests","Stats","Settings","About"
+}
+
+for _,page in ipairs(pages) do
+    local b=make("TextButton",sidebar,{
+        Size=UDim2.new(1,-10,0,32),
+        BackgroundColor3=C.bg,
+        Text=page,
+        TextColor3=C.white,
+        TextSize=11,
+        Font=Enum.Font.GothamBold
+    })
+    round(b,8)
+    b.MouseButton1Click:Connect(function()
+        showPage(page)
+    end)
+end
+
+-- DRAG MENU AND FRUIT OPENER
+
+local function drag(obj,target)
+    local active=false
+    local start
+    local original
+
+    obj.InputBegan:Connect(function(input)
+        if input.UserInputType==Enum.UserInputType.Touch
+        or input.UserInputType==Enum.UserInputType.MouseButton1 then
+            active=true
+            start=input.Position
+            original=target.Position
+        end
+    end)
+
+    UIS.InputChanged:Connect(function(input)
+        if active and (input.UserInputType==Enum.UserInputType.Touch
+        or input.UserInputType==Enum.UserInputType.MouseMovement) then
+            local d=input.Position-start
+            target.Position=UDim2.new(
+                original.X.Scale,original.X.Offset+d.X,
+                original.Y.Scale,original.Y.Offset+d.Y
+            )
+        end
+    end)
+
+    UIS.InputEnded:Connect(function(input)
+        if input.UserInputType==Enum.UserInputType.Touch
+        or input.UserInputType==Enum.UserInputType.MouseButton1 then
+            active=false
+        end
+    end)
+end
+
+drag(header,menu)
+drag(opener,opener)
+
+opener.MouseButton1Click:Connect(function()
+    menu.Visible=not menu.Visible
+end)
+
+-- CLOSE EVERYTHING
+
+close.MouseButton1Click:Connect(function()
+    alive=false
+    farming=false
+    fruitFarm=false
+    gui:Destroy()
+end)
+
+-- SERVER RESPONSE
+
+event.OnClientEvent:Connect(function(action,value)
+    if action=="QuestProgress" then
+        progress=value
+        if currentPage=="Quests" then
+            showPage("Quests")
+        end
+    end
+end)
+
+-- FARM LOOP
+
+local timer=0
+
+local connection
+connection=Run.Heartbeat:Connect(function(dt)
+    if not alive then
+        connection:Disconnect()
+        return
+    end
+
+    timer+=dt
+    if timer<0.5 then return end
+    timer=0
+
+    if farming then
+        local npc=nearest("NPCs",35)
+        if npc then
+            event:FireServer("Attack",npc)
+        end
+    end
+
+    if fruitFarm then
+        local fruit=nearest("Fruits",25)
+        if fruit then
+            event:FireServer("CollectFruit",fruit)
+        end
+    end
+end)
+
+showPage("Home")
+
+print("GPT HUB BF EDITION V1 LOADED")
